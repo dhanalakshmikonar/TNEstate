@@ -10,6 +10,14 @@ Push the contents of `tilak-nagar/` to a GitHub repository. The repository root 
 
 Use the [Render MySQL template](https://render.com/templates/mysql) with persistent storage, or provision a managed MySQL service elsewhere. For a Render private MySQL service, use its private hostname and place the web service in the same region. Create a database and a dedicated application user with access to that database.
 
+### Free database option for testing
+
+[TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/tidb-cloud-quickstart/) offers a free MySQL-compatible quota. TiDB differs from MySQL, so verify migrations and application features on the new database before relying on it.
+
+Create a Starter instance and use its SQL Editor to run `CREATE DATABASE IF NOT EXISTS tilak_nagar_estates;`. Open **Connect** and copy the public host, port and complete username. In Render, set `DB_CONNECTION=mysql`, `DB_HOST` to that host, `DB_PORT` to that port, `DB_DATABASE=tilak_nagar_estates`, `DB_USERNAME` and `DB_PASSWORD` to the actual credentials, and `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt`. Leave `DB_URL` unset if using these individual settings. Configure the TiDB firewall to allow the Render service's outbound IP ranges.
+
+Push the updated Dockerfile and configuration, then redeploy. Uploaded files on a free Render service remain temporary. Keep a copy of photos or configure durable object storage before production use.
+
 ## 3. Create the web service
 
 In Render, select **New → Web Service**, connect the repository, and choose **Docker**. If the repository contains the outer project folder, set the root directory to `tilak-nagar`. Set the health check path to `/up`.

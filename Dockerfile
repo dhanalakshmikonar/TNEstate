@@ -8,7 +8,7 @@ RUN npm run build
 
 FROM php:8.4-apache-bookworm
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    git unzip libicu-dev libonig-dev libzip-dev libxml2-dev \
+    ca-certificates git unzip libicu-dev libonig-dev libzip-dev libxml2-dev \
     && docker-php-ext-install -j$(nproc) pdo_mysql bcmath intl mbstring zip opcache \
     && (php -m | grep -qi '^dom$' || docker-php-ext-install dom) \
     && a2enmod rewrite headers \
