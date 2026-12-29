@@ -23,5 +23,7 @@ Route::middleware(['auth','can:view-analytics'])->prefix('admin')->name('admin.'
  Route::delete('/property/{property}',[A::class,'destroy'])->name('destroy');
  Route::post('/visits/{id}/status',[A::class,'visitStatus'])->name('visit.status');
  Route::get('/cookie-consents',[A::class,'consents'])->name('consents');
+ Route::get('/property-transfer', [\App\Http\Controllers\Admin\PropertyTransferController::class, 'form'])->name('transfer.form');
+ Route::post('/property-transfer', [\App\Http\Controllers\Admin\PropertyTransferController::class, 'store'])->middleware('throttle:10,1')->name('transfer.store');
  Route::get('/{what}',[A::class,'table'])->whereIn('what',['clients','visits','enquiries','notifications'])->name('table');
 });

@@ -8,6 +8,7 @@
         <a @if(request()->routeIs('admin.create')) aria-current="page" @endif href="{{ route('admin.create') }}">Add property</a>
         <a @if(request()->routeIs('admin.properties') && request()->route('category') === 'residential') aria-current="page" @endif href="{{ route('admin.properties', 'residential') }}">Residential properties</a>
         <a @if(request()->routeIs('admin.properties') && request()->route('category') === 'commercial') aria-current="page" @endif href="{{ route('admin.properties', 'commercial') }}">Commercial properties</a>
+        <a @if(request()->routeIs('admin.transfer.*')) aria-current="page" @endif href="{{ route('admin.transfer.form') }}">Import properties</a>
         <span class="eyebrow">Activity</span>
         <a href="{{ route('admin.table', 'clients') }}">Clients</a>
         <a href="{{ route('admin.table', 'visits') }}">Visit requests</a>

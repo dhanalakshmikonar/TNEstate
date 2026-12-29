@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use App\Support\PropertyTransfer;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -64,3 +65,14 @@ Artisan::command('estates:bootstrap-admin', function () {
         return 0;
     });
 })->purpose('Provision an administrator using private deployment environment variables');
+
+Artisan::command('estates:export-properties {--include-samples}', function () {
+    try {
+        $path = app(PropertyTransfer::class)->export((bool) $this->option('include-samples'));
+        $this->info('Property export saved to '.$path);
+        return 0;
+    } catch (\Throwable $error) {
+        $this->error('Export failed: '.$error->getMessage());
+        return 1;
+    }
+})->purpose('Export property details and uploaded photos for an admin import');
